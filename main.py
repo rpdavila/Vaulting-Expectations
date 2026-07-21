@@ -6,14 +6,12 @@ from azure.core.exceptions import HttpResponseError, ResourceNotFoundError
 from azure.identity import DefaultAzureCredential
 from azure.keyvault.secrets import SecretClient
 
-DEFAULT_VAULT_URL = "https://myvaultisthebest.vault.azure.net/"
-
 
 def get_vault_url() -> str:
     vault_url = (
         os.environ.get("KEYVAULT_URL")
         or os.environ.get("AZURE_KEYVAULT_URL")
-        or DEFAULT_VAULT_URL
+        or os.environ.get("VAULT_URL")
     )
     return vault_url.rstrip("/")
 
