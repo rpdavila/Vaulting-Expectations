@@ -1,17 +1,18 @@
 import argparse
 import os
 import sys
+from dotenv import load_dotenv
 
 from azure.core.exceptions import HttpResponseError, ResourceNotFoundError
 from azure.identity import DefaultAzureCredential
 from azure.keyvault.secrets import SecretClient
 
+load_dotenv()
 
 def get_vault_url() -> str:
     vault_url = (
         os.environ.get("KEYVAULT_URL")
         or os.environ.get("AZURE_KEYVAULT_URL")
-        or os.environ.get("VAULT_URL")
     )
     return vault_url.rstrip("/")
 
