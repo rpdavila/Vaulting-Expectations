@@ -13,6 +13,7 @@ def get_vault_url() -> str:
     vault_url = (
         os.environ.get("KEYVAULT_URL")
         or os.environ.get("AZURE_KEYVAULT_URL")
+        or os.getenv("VAULT_URL")
     )
     return vault_url.rstrip("/")
 
